@@ -341,7 +341,7 @@ void main(){
   const DEFAULTS = {
     theme: 'dark', hue: 150, sat: 90, tint: 22, font: 'console', hweight: 700, caps: true, tracking: .03, scale: 1, lh: 1.6, maxw: 1120, space: 1,
     radius: 0, card: 'outline', glass: 1, blur: 5, bw: 2.5, shadow: .05, btn: 'filled', nav: 'pill', img: 'normal', headAccent: true, underline: true,
-    starK: 5800, starB: 1, psize: 1, clouds: .6, atmo: 1, dens: 0, neb: 0, mw: 1, fov: 62, roll: 32, pan: 8, expo: 1, quality: .85,
+    starK: 5800, starB: 1, psize: 1, clouds: .6, atmo: 1, dens: 0, neb: 0, mw: 1, fov: 62, roll: 32, pan: 8, expo: 1, quality: .7,
     speed: still ? 0 : 1.5, parallax: true, twinkle: false, text: {}, trans: still ? 'none' : 'slide', headline: 'rise'
   };
   const FONTS = {
@@ -556,6 +556,8 @@ void main(){
     <div className="grid3">${COURSE.map(([c, t, m, d, img, cap]) => html`<article className="card stack" key=${t}><${Pic} src=${img} alt=${cap} /><span className="mono">${c}</span><h3>${t}</h3><small style=${{ marginTop: 0 }}>${m}</small><p>${d}</p></article>`)}</div>
   <//>`;
 
+  // Cards left out of the gallery for now (the simulation page itself still exists). Remove a name here to show it again.
+  const HIDDEN_SIMS = ['doppler-broadening'];
   const SIMS = [
     ['Spectroscopy', 'How spectral lines reveal motion: Doppler shifts, rotational broadening and line profiles.', [
       ['doppler-broadening', 'Doppler effect', 'Doppler Effect & Rotational Line Broadening', 'introductory', 'How radial motion shifts a spectral line and how the rotation of a star or planet widens it. Compare the rest-frame line with the shifted and broadened ones, using the relativistic formula and limb darkening.'],
@@ -569,7 +571,7 @@ void main(){
       kids=${html`<p className="lede" style=${{ marginTop: 10 }}><a href="https://github.com/creastro/creastro.github.io/tree/main/simulations" target="_blank" rel="noopener">Source code on GitHub</a></p>`} />
     ${SIMS.map(([g, gi, items]) => html`<${React.Fragment} key=${g}>
       <div className="sec sky"><h2>${g}</h2></div><p className="sky lede" style=${{ marginTop: -8 }}>${gi}</p>
-      <div className="grid2">${items.map(([dir, tag, t, lvl, d]) => html`<a className="card simcard" key=${dir} href=${'simulations/' + dir + '/index.html'}>
+      <div className="grid2">${items.filter(([dir]) => !HIDDEN_SIMS.includes(dir)).map(([dir, tag, t, lvl, d]) => html`<a className="card simcard" key=${dir} href=${'simulations/' + dir + '/index.html'}>
         <img className="pic" src=${'simulations/' + dir + '/preview.jpg'} alt=${'Preview of the simulation: ' + t} width="1200" height="600" loading="lazy" />
         <span className="mono">${tag}</span><h2>${t}</h2><span className="level">Level: ${lvl}</span><p>${d}</p><span className="more">Open the simulation →</span></a>`)}</div><//>`)}
     <article className="card stack" style=${{ borderStyle: 'dashed' }}><span className="mono">Coming soon</span><h3>More simulations on the way</h3><p>New interactive models of the light, planets and telescopes behind my research are in the works. Check back soon.</p></article>
